@@ -1,0 +1,119 @@
+.desktop {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.wallpaper {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-desktop);
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(108, 92, 231, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(0, 206, 201, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(162, 155, 254, 0.1) 0%, transparent 50%),
+    linear-gradient(135deg, #0a0a1a 0%, #0d0d24 25%, #12122e 50%, #0a0a1a 100%);
+  background-size: 100% 100%;
+}
+
+[data-theme="light"] .wallpaper {
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(108, 92, 231, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(0, 206, 201, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(162, 155, 254, 0.06) 0%, transparent 50%),
+    linear-gradient(135deg, #e8eaf0 0%, #dde0ea 25%, #d5d8e8 50%, #e8eaf0 100%);
+}
+
+.desktopArea {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: var(--taskbar-height);
+  z-index: var(--z-desktop-icons);
+}
+
+.iconGrid {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 16px;
+  height: 100%;
+  align-content: flex-start;
+}
+
+.desktopIcon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  width: 80px;
+  transition: all var(--transition-fast);
+}
+
+.desktopIcon:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.desktopIcon:active {
+  background: rgba(255, 255, 255, 0.12);
+  transform: scale(0.95);
+}
+
+[data-theme="light"] .desktopIcon:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.iconEmoji {
+  font-size: 36px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.iconLabel {
+  font-size: var(--text-xs);
+  color: white;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  word-break: break-word;
+  line-height: 1.3;
+}
+
+[data-theme="light"] .iconLabel {
+  color: #1a1a2e;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+/* Placeholder App */
+.placeholder {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholderContent {
+  text-align: center;
+}
+
+.placeholderIcon {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.placeholderTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.placeholderText {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+}
